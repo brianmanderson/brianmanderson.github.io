@@ -3,6 +3,7 @@
 
 .jm {
   --jm-sea: var(--bg-sunken);
+  --jm-home: var(--iso-6);
   --jm-edu: var(--iso-1);
   --jm-train: var(--iso-3);
   --jm-work: var(--iso-5);
@@ -384,6 +385,7 @@
 .talks-on .jm-legend-talk { opacity: 1; }
 
 .jm-glyph { width: 10px; height: 10px; border-radius: 50%; flex: none; border: 1.5px solid var(--kc); }
+.jm-g-home { --kc: var(--jm-home); }
 .jm-g-education { --kc: var(--jm-edu); }
 .jm-g-training { --kc: var(--jm-train); background: linear-gradient(90deg, var(--kc) 50%, transparent 50%); }
 .jm-g-work { --kc: var(--jm-work); background: var(--kc); }
@@ -408,6 +410,7 @@
 .jm-list { list-style: none; margin: 0; padding: 0; }
 
 .jm-step { --kc: var(--jm-edu); position: relative; padding-left: 30px; }
+.jm-step[data-kind="home"] { --kc: var(--jm-home); }
 .jm-step[data-kind="training"] { --kc: var(--jm-train); }
 .jm-step[data-kind="work"] { --kc: var(--jm-work); }
 .jm-step + .jm-step { margin-top: 2px; }

@@ -7,6 +7,37 @@
   <meta name="description" content="Brian Anderson is a medical physicist at UC San Diego building clinical software and open-source AI tools for radiation oncology.">
   <meta name="theme-color" content="#0a0f15">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://brianmanderson.github.io/">
+
+  <!-- Link previews -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://brianmanderson.github.io/">
+  <meta property="og:title" content="Brian Anderson, PhD, DABR">
+  <meta property="og:description" content="Medical physicist at UC San Diego building clinical software and open-source AI tools for radiation oncology.">
+  <meta property="og:image" content="https://brianmanderson.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Brian Anderson, PhD, DABR. Medical physics and AI in radiation oncology.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Brian Anderson",
+    "alternateName": "Brian Mark Anderson",
+    "honorificSuffix": "PhD, DABR",
+    "jobTitle": "Clinical Assistant Professor of Medical Physics",
+    "url": "https://brianmanderson.github.io/",
+    "worksFor": { "@type": "CollegeOrUniversity", "name": "University of California, San Diego" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology" },
+      { "@type": "CollegeOrUniversity", "name": "UTHealth Houston" }
+    ],
+    "knowsAbout": ["Medical physics", "Radiation oncology", "Deep learning", "DICOM"],
+    "sameAs": ["https://github.com/brianmanderson"]
+  }
+  </script>
 
   <!-- Apply the saved theme before first paint. -->
   <script>
@@ -27,7 +58,7 @@
   <link rel="stylesheet" href="assets/css/pubs.css">
 </head>
 <body>
-  <a class="visually-hidden" href="#about">Skip to content</a>
+  <a class="skip-link" href="#about">Skip to content</a>
 
   <!-- NAV: styled by hero.css, behaviour in main.js -->
   <header class="nav" id="nav">
@@ -59,7 +90,7 @@
       <div class="container hero-inner">
         <p class="eyebrow">Medical physics · AI in radiation oncology</p>
         <h1 class="hero-title">Brian Anderson<span class="hero-cred">PhD, DABR</span></h1>
-        <p class="hero-lede">I'm a medical physicist at UC San Diego. I build software that makes it out of the lab: into the treatment room, into a randomized trial, and into the open-source tools other clinics run.</p>
+        <p class="hero-lede">I'm a medical physicist at UC San Diego. I build software that makes it out of the lab: into the clinic's daily work, into a randomized trial, and into open-source tools anyone can use.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#journey">Trace the journey</a>
           <a class="btn" href="#work">See the work</a>
@@ -73,6 +104,18 @@
       <!-- hero.js fills this with headline numbers from window.SITE / window.PUBS -->
       <div class="container"><dl class="hero-stats" id="hero-stats"></dl></div>
     </section>
+
+    <!-- The sections below are drawn by JavaScript; this is what everyone else gets. -->
+    <noscript>
+      <section class="section">
+        <div class="container">
+          <p>I'm a board-certified medical physicist and Clinical Assistant Professor of Medical Physics at UC San Diego. My clinical work is radiation therapy; my research is making the software around it smarter, safer, and easier to share. I grew up in Hickory, North Carolina, studied nuclear engineering at Georgia Tech, and earned my PhD in Houston at UTHealth and MD Anderson.</p>
+          <p>Selected work: <a href="https://github.com/brianmanderson/Dicom_RT_and_Images_to_Mask">DicomRTTool</a>, <a href="https://github.com/keras-team/keras/pull/22984">patch reconstruction in Keras</a>, <a href="https://doi.org/10.1016/S2468-1253(25)00024-X">the COVER-ALL trial</a>, and <a href="https://doi.org/10.1016/j.ijrobp.2023.09.041">Open RT Structures</a>.</p>
+          <p>Contact: <a href="mailto:BrianAnderson@ucsd.edu">BrianAnderson@ucsd.edu</a> · <a href="https://github.com/brianmanderson">GitHub</a></p>
+          <p>The rest of this page needs JavaScript.</p>
+        </div>
+      </section>
+    </noscript>
 
     <!-- ABOUT: sections.css + sections.js -->
     <section class="section" id="about">
@@ -90,8 +133,8 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Journey</p>
-          <h2>Five cities, coast to coast and back.</h2>
-          <p>Where I've studied, trained, and worked, from a nuclear engineering degree in Atlanta to the faculty in San Diego. Pick a chapter or play the route.</p>
+          <h2>Six cities, coast to coast and back.</h2>
+          <p>From growing up in Hickory, North Carolina to the faculty in San Diego, by way of everywhere I've studied, trained, and worked. Pick a chapter or play the route.</p>
         </div>
         <div id="journey-root"></div>
       </div>
@@ -159,14 +202,15 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin="anonymous" defer></script>
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/publications.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/hero.js" defer></script>
   <script src="assets/js/map.js" defer></script>
   <script src="assets/js/sections.js" defer></script>
+  <script src="assets/js/pub-links.js" defer></script>
   <script src="assets/js/pubs.js" defer></script>
 </body>
 </html>

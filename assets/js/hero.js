@@ -31,13 +31,13 @@
       var w = (site.work || []).filter(function (x) { return x.id === id; })[0];
       return (w && w.stat && w.stat.value) || fallback;
     }
-    var papers = pubs.filter(function (p) { return p.type === "paper" || p.type === "chapter"; }).length;
+    var papers = pubs.filter(function (p) { return p.type === "paper"; }).length;
     var talks = pubs.filter(function (p) { return p.type === "talk"; }).length;
 
     var items = [];
-    if (papers) items.push({ value: String(papers), label: "peer-reviewed papers and preprints", href: "#publications" });
-    items.push({ value: workStat("keras", "~18M"), label: "monthly installs of Keras, which ships my patch-reconstruction layers", href: "#work" });
-    items.push({ value: workStat("coverall", "Phase 2"), label: "randomized trial built on my dissertation", href: "#work" });
+    if (papers) items.push({ value: String(papers), label: "papers and preprints", href: "#publications" });
+    items.push({ value: "Keras", label: "ships the patch-reconstruction operation I wrote, from version 3.16", href: "#work" });
+    items.push({ value: workStat("coverall", "Phase 2"), label: "randomized trial that my PhD research fed into", href: "#work" });
     if (talks) items.push({ value: String(talks), label: "invited talks", href: "#publications" });
 
     dl.innerHTML = "";

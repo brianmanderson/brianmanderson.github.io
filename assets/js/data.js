@@ -1,4 +1,5 @@
-// Site content. Every fact here traces to "BMAnderson CV.docx".
+// Site content. Every fact here traces to "BMAnderson CV.docx", except the hometown
+// (from Brian directly) and the COVER-ALL, Keras and DicomRTTool figures (public sources, Dec 2026).
 // Edit this file to update the site; the components render from it.
 window.SITE = {
   person: {
@@ -10,12 +11,25 @@ window.SITE = {
     department: "Department of Radiation Medicine & Applied Sciences",
     email: "BrianAnderson@ucsd.edu",
     github: "https://github.com/brianmanderson",
+    photo: null, // e.g. "assets/portrait.jpg"; the About section shows it once set
     location: { city: "San Diego, California", lat: 32.8801, lon: -117.234 },
   },
 
   // Chapters of the journey, in chronological order.
-  // kind: "education" | "training" | "work".  from: id of the chapter the route arrives from.
+  // kind: "home" | "education" | "training" | "work".  from: id of the chapter the route arrives from.
   journey: [
+    {
+      id: "hickory",
+      city: "Hickory, North Carolina",
+      short: "Hickory",
+      lat: 35.7331, lon: -81.3412,
+      years: "Before 2010",
+      kind: "home",
+      place: "Where I grew up",
+      role: "In the foothills of the Blue Ridge",
+      from: null,
+      summary: "Home, before any of the physics. The route comes back to North Carolina later on.",
+    },
     {
       id: "atlanta",
       city: "Atlanta, Georgia",
@@ -25,8 +39,8 @@ window.SITE = {
       kind: "education",
       place: "Georgia Institute of Technology",
       role: "B.S., Nuclear Engineering, Highest Honors",
-      from: null,
-      summary: "Where it started: a nuclear engineering degree and a first taste of radiation research.",
+      from: "hickory",
+      summary: "Where the physics started: a nuclear engineering degree and a first taste of radiation research.",
       points: [
         "Graduated with Highest Honors (2015)",
         "President's Undergraduate Research Award (2014) for work on the radioresistance of CHO cell lines across the cell cycle",
@@ -60,10 +74,10 @@ window.SITE = {
       place: "UTHealth Houston · MD Anderson Cancer Center",
       role: "S.M.S. (2017) and Ph.D. (2021), Medical Physics",
       from: "atlanta",
-      summary: "Six years in the Texas Medical Center: a master's, a PhD, and the dissertation that became a randomized trial.",
+      summary: "Six years in the Texas Medical Center: a master's, a PhD, and research that fed into a randomized trial.",
       points: [
         "Master's thesis: computer-aided detection of enlarged lymph nodes on non-contrast CT for cervical cancer patients in low-resource settings",
-        "PhD dissertation: “Improving Treatment of Local Liver Ablation Therapy with Deep Learning and Biomechanical Modeling”, which led directly to the COVER-ALL Phase 2 trial",
+        "PhD dissertation: “Improving Treatment of Local Liver Ablation Therapy with Deep Learning and Biomechanical Modeling”, part of the research behind the COVER-ALL Phase 2 trial",
         "Alfred G. Knudson Jr. Outstanding Dissertation Award (2022)",
         "SIR Allied Scientist Grant (2019) and the Dr. John J. Kopchick Fellowship (2020, 2021)",
         "Founding member of the International Students Association; Science Night and Hurricane Harvey relief volunteer",
@@ -140,13 +154,14 @@ window.SITE = {
   about: {
     paragraphs: [
       "I'm a board-certified medical physicist at UC San Diego. My clinical work is radiation therapy; my research is making the software around it smarter, safer, and easier to share.",
-      "I trained as a nuclear engineer at Georgia Tech, got my first hands-on experience in medical physics commissioning a linear accelerator in Eureka, California, and then spent six years at MD Anderson in Houston earning a master's and a PhD. My dissertation combined deep learning segmentation with biomechanical image registration to answer one question during a liver tumor ablation: did we get all of it? That work became a randomized clinical trial.",
-      "After residency at UC San Diego, where I served as chief resident, I spent two years at UNC Chapel Hill building AI tools for patient safety and peer review. I came back to San Diego in 2025, where I now lead how our department builds, validates, and deploys its own clinical software.",
+      "I grew up in Hickory, North Carolina, trained as a nuclear engineer at Georgia Tech, got my first hands-on experience in medical physics commissioning a linear accelerator in Eureka, California, and then spent six years at MD Anderson in Houston earning a master's and a PhD. My dissertation combined deep learning segmentation with biomechanical image registration to answer one question during a liver tumor ablation: did we get all of it? That research fed into COVER-ALL, a randomized clinical trial.",
+      "After residency at UC San Diego, where I served as chief resident, I spent two years back in my home state, at UNC Chapel Hill, building AI tools for patient safety and peer review. I came back to San Diego in 2025, where I now lead how our department builds, validates, and deploys its own clinical software.",
       "I care most about the last mile: a model only matters once a clinic can actually run it. That's why much of what I build is open source.",
     ],
     facts: [
       { label: "Board certification", value: "Diplomate, American Board of Radiology (DABR)" },
       { label: "Based in", value: "San Diego, California" },
+      { label: "Grew up in", value: "Hickory, North Carolina" },
       { label: "Explaining it simply", value: "People's Choice, AAPM Medical Physics Slam (2018)" },
       { label: "Before all this", value: "Eagle Scout (2008)" },
       { label: "Side credential", value: "Ordained minister, for a friends' wedding (2022)" },
@@ -200,28 +215,36 @@ window.SITE = {
       id: "dicomrttool",
       kicker: "Open-source software",
       title: "DicomRTTool",
-      stat: { value: "~1,700", label: "downloads per month" },
-      body: "A Python library that converts DICOM images, RT structure sets, and dose grids into NumPy and SimpleITK arrays, and turns model predictions back into RT structures a clinic can import. In use across academic and industry groups internationally.",
-      meta: ["Practical Radiation Oncology, 2021", "100+ GitHub stars", "30+ forks"],
-      links: [{ label: "PyPI", href: "https://pypi.org/project/DicomRTTool/" }],
+      stat: { value: "100+", label: "GitHub stars" },
+      body: "A Python library that converts DICOM images, RT structure sets, and dose grids into NumPy and SimpleITK arrays, and turns model predictions back into RT structures a clinic can import. It is research software: commission it locally before any clinical use.",
+      meta: ["Practical Radiation Oncology, 2021", "30+ forks", "GPL-3.0"],
+      links: [
+        { label: "GitHub", href: "https://github.com/brianmanderson/Dicom_RT_and_Images_to_Mask" },
+        { label: "PyPI", href: "https://pypi.org/project/DicomRTTool/" },
+        { label: "Paper", href: "https://doi.org/10.1016/j.prro.2021.02.003" },
+      ],
     },
     {
       id: "keras",
       kicker: "Core library contribution",
       title: "Patch reconstruction in Keras",
-      stat: { value: "~18M", label: "monthly installs of Keras" },
-      body: "I wrote the reconstruct_patches operation and the ReconstructPatches2D/3D layers: the inverse of extract_patches, used to reassemble patch-wise predictions into full-resolution volumes. Merged into Keras core in 2026, so it ships to TensorFlow, PyTorch, and JAX users alike.",
-      meta: ["Merged 2026", "Backend-agnostic (Keras 3)"],
-      links: [],
+      stat: { value: "3.16", label: "first Keras release to include it" },
+      body: "I wrote the reconstruct_patches operation, for 2D images and 3D volumes: the inverse of extract_patches, used to reassemble patch-wise predictions at full resolution. Merged into Keras core in July 2026 and released that December, for TensorFlow, PyTorch, and JAX users alike.",
+      meta: ["Keras 3.16, December 2026", "Backend-agnostic"],
+      links: [
+        { label: "Pull request", href: "https://github.com/keras-team/keras/pull/22984" },
+        { label: "Keras docs", href: "https://keras.io/api/ops/image/" },
+      ],
     },
     {
       id: "coverall",
       kicker: "Bench to bedside",
       title: "The COVER-ALL trial",
       stat: { value: "Phase 2", label: "randomized controlled trial" },
-      body: "My dissertation work on biomechanical deformable registration and deep learning segmentation went straight into a randomized trial. It established that software-based assessment of the ablation margin beats visual assessment at the time of the procedure.",
+      body: "My PhD research on biomechanical deformable registration and deep learning segmentation fed into COVER-ALL, a randomized trial led by Bruno Odisio at MD Anderson, and I'm a co-author on the results. Checking the ablation margin with software during the procedure gave a mean minimal margin of 5.9 mm, against 2.2 mm when judged by eye.",
       meta: ["The Lancet Gastroenterology & Hepatology, 2025", "NCT04083378"],
       links: [
+        { label: "Lancet paper", href: "https://doi.org/10.1016/S2468-1253(25)00024-X" },
         { label: "ClinicalTrials.gov", href: "https://clinicaltrials.gov/study/NCT04083378" },
         { label: "Dissertation", href: "https://digitalcommons.library.tmc.edu/utgsbs_dissertations/1099/" },
       ],
@@ -230,10 +253,10 @@ window.SITE = {
       id: "openrt",
       kicker: "Standards",
       title: "Open RT Structures",
-      stat: { value: "TG-263", label: "made adoptable" },
-      body: "Lead author of a freely available implementation of the TG-263 nomenclature standard. It closed the gap between a published standard and one clinics could actually adopt.",
+      stat: { value: "TG-263", label: "made accessible" },
+      body: "Lead author of a freely available implementation of the TG-263 nomenclature standard. It is meant to close the gap between a published standard and one a clinic can pick up and use.",
       meta: ["Red Journal (IJROBP), 2024", "AAPM TG-263 member since 2021"],
-      links: [],
+      links: [{ label: "Paper", href: "https://doi.org/10.1016/j.ijrobp.2023.09.041" }],
     },
   ],
 

@@ -101,22 +101,17 @@
       return '<li class="chip">' + esc(t) + "</li>";
     }).join("");
 
-    /* PORTRAIT: placeholder monogram drawn as isodose contours.
-       To use a photo, replace the whole <svg class="sx-contours ..."> and
-       <span class="about-monogram"> below with:
-         <img src="assets/portrait.jpg" alt="Brian Anderson" width="800" height="1000" loading="lazy">
-       The .about-portrait img rule in sections.css already crops it to fit. */
-    var portrait =
-      '<figure class="about-portrait" data-reveal>' +
-        contours({ size: 240, rings: 7, seed: 7, reach: 0.5, cls: "about-rings" }) +
-        '<span class="about-monogram" aria-hidden="true">BA</span>' +
-        '<figcaption class="visually-hidden">Monogram placeholder for a portrait of ' + esc(SITE.person.name) + "</figcaption>" +
-      "</figure>";
+    // Portrait: shown only when person.photo is set in data.js. CSS crops it to 4:5.
+    var photo = SITE.person.photo;
+    var portrait = photo
+      ? '<figure class="about-portrait" data-reveal><img src="' + esc(photo) + '" alt="' + esc(SITE.person.name) +
+          '" width="800" height="1000" loading="lazy"></figure>'
+      : "";
 
     mount("about-root",
       '<div class="about-grid">' +
         '<div class="about-text" data-reveal>' + paras + "</div>" +
-        '<aside class="about-side" aria-label="Quick facts">' +
+        '<aside class="about-side' + (photo ? "" : " is-plain") + '" aria-label="Quick facts">' +
           portrait +
           '<dl class="about-facts" data-reveal>' + facts + "</dl>" +
           '<div class="about-toolkit" data-reveal>' +
@@ -316,6 +311,7 @@
             ? '<a class="btn contact-gh" href="' + esc(p.github) + '" target="_blank" rel="noopener">' +
                 '<span>GitHub</span><span class="mono contact-gh-handle">' + esc(gh) + "</span>" + ARROW + EXT + "</a>"
             : "") +
+          '<p class="contact-note">For questions about your own treatment, please contact your care team, and don\'t send health information by email.</p>' +
         "</div>" +
       "</div>"
     );

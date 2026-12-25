@@ -373,6 +373,8 @@
   text-wrap: pretty;
   overflow-wrap: break-word;
 }
+.pubs-title-link { text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; }
+.pubs-title-link:hover { text-decoration-color: var(--accent); }
 .pubs-title-talk { font-style: italic; font-weight: 400; }
 .pubs-q { color: var(--accent); font-style: normal; }
 

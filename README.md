@@ -25,3 +25,5 @@ python tools/build_pubs.py "<path to CV .docx>" assets/js/publications.js
 ```
 
 This requires `python-docx` (`pip install python-docx`).
+
+Paper titles link to their DOIs through `assets/js/pub-links.js`, which is edited by hand. Add a line there for each new paper; the key is the start of the title as the CV has it, in lower case with letters and digits only.

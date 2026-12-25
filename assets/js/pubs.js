@@ -211,11 +211,20 @@
 
   /* ================================================================ Data */
 
+  // DOI for a paper, looked up by title in pub-links.js.
+  var LINKS = window.PUB_LINKS || {}, LINK_KEYS = Object.keys(LINKS);
+  function doiFor(p) {
+    if (p.type !== "paper") return null;
+    var t = fold(p.text).replace(/[^a-z0-9]/g, "");
+    var k = LINK_KEYS.filter(function (key) { return t.indexOf(key) >= 0; })[0];
+    return k ? LINKS[k] : null;
+  }
+
   var items = PUBS.map(function (p, idx) {
     var parsed = parse(p);
     return {
       idx: idx, type: p.type, cat: CAT_OF[p.type] || "abstract", year: p.year, month: p.month,
-      first: !!p.first, text: p.text, parsed: parsed,
+      first: !!p.first, text: p.text, parsed: parsed, doi: doiFor(p),
       preprint: /medrxiv/i.test(p.text),
       hay: fold(p.text + " " + p.year + " " + (TYPE_LABEL[p.type] || ""))
     };
@@ -340,8 +349,9 @@
     if (it.first) meta.push('<span class="pubs-first" title="First author">First author</span>');
 
     var body;
+    var open = it.doi ? '<a class="pubs-title-link" href="https://doi.org/' + esc(encodeURI(it.doi)) + '" target="_blank" rel="noopener">' : "";
     if (p.mode === "cite") {
-      body = '<p class="pubs-title">' + rich(p.title) + "</p>" + renderAuthors(it) +
+      body = '<p class="pubs-title">' + (open ? open + hl(p.title) + '<span class="visually-hidden"> (opens in a new tab)</span></a>' : rich(p.title)) + "</p>" + renderAuthors(it) +
         '<p class="pubs-venue"><span class="pubs-venue-name">' + rich(p.venue) + "</span></p>";
     } else if (p.mode === "talk") {
       body = '<p class="pubs-title pubs-title-talk"><span class="pubs-q" aria-hidden="true">“</span>' + rich(p.title) +
@@ -349,7 +359,7 @@
         '<p class="pubs-venue pubs-venue-talk">' + rich(p.venue) +
         (p.extra ? ' <span class="pubs-extra">· ' + rich(p.extra) + "</span>" : "") + "</p>";
     } else {
-      body = '<p class="pubs-raw">' + rich(p.raw) + "</p>";
+      body = '<p class="pubs-raw">' + rich(p.raw) + (open ? " " + open + "Read the paper</a>" : "") + "</p>";
     }
     return '<li class="pubs-item" data-cat="' + it.cat + '" data-mode="' + p.mode + '">' +
       '<div class="pubs-meta">' + meta.join("") + "</div>" +

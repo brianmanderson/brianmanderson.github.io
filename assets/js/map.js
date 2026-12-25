@@ -6,18 +6,19 @@
 (function () {
   "use strict";
 
-  var ATLAS_URL = "https://cdn.jsdelivr.net/npm/us-atlas@3/states-albers-10m.json";
+  var ATLAS_URL = "https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-albers-10m.json";
   var W = 975, H = 610;
   var NS = "http://www.w3.org/2000/svg";
   var STEP_MS = 3600;          // dwell per chapter while playing
   var ARC_MS = 1400;           // one arc drawing in
   var ARC_CHAIN_MS = 620;      // per arc when several draw in sequence
   var CALM_ARC_SCALE = 1.5;    // arcs draw this much slower under reduced motion
-  var KIND_LABEL = { education: "Education", training: "Training", work: "Work" };
+  var KIND_LABEL = { home: "Home", education: "Education", training: "Training", work: "Work" };
   var RING_RADII = [4.6, 7.8, 11.4, 15.4, 20, 25.2];
 
   // Preferred label positions per city (falls back through the rest).
   var LABEL_PREFS = {
+    "Hickory": ["W", "NW", "SW", "N"],
     "Eureka": ["E", "SE", "NE", "S"],
     "San Diego": ["SE", "E", "S", "NE"],
     "Houston": ["S", "SW", "SE", "W"],
@@ -172,7 +173,7 @@
       h("p", { class: "jm-bar-title" }, [
         h("span", { class: "jm-bar-mark", "aria-hidden": "true" }),
         h("span", { text: "Route" }),
-        h("span", { class: "jm-bar-span", text: (chapters[0].years.match(/\d{4}/) || [""])[0] + " → now" }),
+        h("span", { class: "jm-bar-span", text: chapters[0].short + " → " + chapters[n - 1].short }),
       ]),
       h("div", { class: "jm-controls" }, [talksBtn, playBtn]),
     ]);
@@ -199,6 +200,7 @@
       return h("li", extra || null, [h("span", { class: "jm-glyph " + cls, "aria-hidden": "true" }), h("span", { text: label })]);
     }
     var legend = h("ul", { class: "jm-legend", "aria-label": "Legend" }, [
+      legendItem("jm-g-home", "Home"),
       legendItem("jm-g-education", "Education"),
       legendItem("jm-g-training", "Training"),
       legendItem("jm-g-work", "Work"),
