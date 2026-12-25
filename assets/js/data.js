@@ -11,7 +11,7 @@ window.SITE = {
     department: "Department of Radiation Medicine & Applied Sciences",
     email: "BrianAnderson@ucsd.edu",
     github: "https://github.com/brianmanderson",
-    photo: null, // e.g. "assets/portrait.jpg"; the About section shows it once set
+    photo: "assets/portrait.jpg", // shown in the About section; null hides it
     location: { city: "San Diego, California", lat: 32.8801, lon: -117.234 },
   },
 
